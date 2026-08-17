@@ -1,0 +1,33 @@
+server:
+  port: 8080
+  # Netty (WebFlux) khong dung Tomcat thread-per-request, khong can cau hinh
+  # server.tomcat.max-threads nhu ben Spring MVC.
+
+spring:
+  application:
+    name: incident-stream-webflux
+  ai:
+    openai:
+      # Doc API key tu bien moi truong OPENAI_API_KEY, KHONG hardcode key vao file
+      api-key: ${OPENAI_API_KEY:demo-key-please-set-env-var}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+          temperature: 0.5
+          max-tokens: 1000
+
+logging:
+  level:
+    root: INFO
+    com.logistics.incident: DEBUG
+    org.springframework.ai: INFO
+    reactor.netty.http.client: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

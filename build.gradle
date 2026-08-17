@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.logistics'
+version = '0.0.1-SNAPSHOT'
+description = 'Bai 4 - Incident Stream WebFlux API voi Dynamic ChatOptions'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    // Pin ve dong GA on dinh 1.1.x (khong dung milestone/2.0.0-M*)
+    set('springAiVersion', "1.1.5")
+}
+
+dependencies {
+    // Reactive web stack (WebFlux) - bat buoc de tra ve Flux<String> qua SSE
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // Spring AI - OpenAI starter (ten artifact moi tu ban GA: spring-ai-starter-model-openai)
+    implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+
+    // Reactor
+    implementation 'io.projectreactor:reactor-core'
+
+    // Lombok (giam boilerplate, khong bat buoc)
+    compileOnly 'org.projectlombok:lombok:1.18.34'
+    annotationProcessor 'org.projectlombok:lombok:1.18.34'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'io.projectreactor:reactor-test'
+    testImplementation 'org.springframework.ai:spring-ai-starter-model-openai'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
